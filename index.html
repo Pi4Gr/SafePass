@@ -1,25 +1,71 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="default">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SafePass | Менеджер паролей</title>
 <style>
 :root {
-    --bg: #0f172a; --card: rgba(30, 41, 59, 0.85); --text: #f1f5f9; --muted: #94a3b8;
-    --primary: #3b82f6; --accent: #10b981; --danger: #ef4444; --warn: #f59e0b;
-    --gold: #fbbf24; --border: rgba(255,255,255,0.08); --glass: blur(14px);
-    --shadow: 0 10px 40px rgba(0,0,0,0.4); --radius: 16px;
+    color-scheme: dark;
+    --bg: #0b1220;
+    --bg-soft: #111c2e;
+    --card: rgba(20, 32, 51, 0.94);
+    --card-solid: #142033;
+    --text: #edf4ff;
+    --muted: #9aabc2;
+    --primary: #7c9cff;
+    --primary-hover: #9ab2ff;
+    --accent: #55d6be;
+    --danger: #ff7185;
+    --warn: #f6c66b;
+    --gold: #f6c66b;
+    --border: rgba(183, 203, 235, 0.13);
+    --field-bg: #101b2c;
+    --soft-bg: rgba(255, 255, 255, 0.06);
+    --hover-bg: rgba(124, 156, 255, 0.14);
+    --glass: blur(16px);
+    --shadow: 0 16px 48px rgba(0, 0, 0, 0.34);
+    --radius: 16px;
 }
 [data-theme="light"] {
-    --bg: #f8fafc; --card: rgba(255,255,255,0.95); --text: #0f172a; --muted: #64748b;
-    --primary: #2563eb; --accent: #059669; --danger: #dc2626; --warn: #d97706;
-    --gold: #d97706; --border: rgba(0,0,0,0.08); --shadow: 0 10px 40px rgba(0,0,0,0.08);
+    color-scheme: light;
+    --bg: #f5f7fc;
+    --bg-soft: #edf2f9;
+    --card: #ffffff;
+    --card-solid: #ffffff;
+    --text: #1c2b43;
+    --muted: #65758d;
+    --primary: #456fe5;
+    --primary-hover: #315bd0;
+    --accent: #138f83;
+    --danger: #d94d65;
+    --warn: #a96812;
+    --gold: #a96812;
+    --border: #d7e0ed;
+    --field-bg: #ffffff;
+    --soft-bg: #f0f4fa;
+    --hover-bg: #e8efff;
+    --shadow: 0 14px 38px rgba(38, 58, 91, 0.10);
 }
 [data-theme="dark"] {
-    --bg: #020617; --card: rgba(15, 23, 42, 0.95); --text: #e2e8f0; --muted: #64748b;
-    --primary: #60a5fa; --accent: #34d399; --danger: #f87171; --warn: #fbbf24;
-    --gold: #fbbf24; --border: rgba(255,255,255,0.05); --shadow: 0 10px 40px rgba(0,0,0,0.6);
+    color-scheme: dark;
+    --bg: #0b1220;
+    --bg-soft: #111c2e;
+    --card: rgba(20, 32, 51, 0.94);
+    --card-solid: #142033;
+    --text: #edf4ff;
+    --muted: #9aabc2;
+    --primary: #7c9cff;
+    --primary-hover: #9ab2ff;
+    --accent: #55d6be;
+    --danger: #ff7185;
+    --warn: #f6c66b;
+    --gold: #f6c66b;
+    --border: rgba(183, 203, 235, 0.13);
+    --field-bg: #101b2c;
+    --soft-bg: rgba(255, 255, 255, 0.06);
+    --hover-bg: rgba(124, 156, 255, 0.14);
+    --shadow: 0 16px 48px rgba(0, 0, 0, 0.34);
 }
 
 * { 
@@ -36,15 +82,15 @@ body {
 
 body::before {
     content: ''; position: fixed; inset: -10%;
-    background: radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+    background: radial-gradient(circle at 18% 28%, color-mix(in srgb, var(--primary) 16%, transparent) 0%, transparent 50%),
+                radial-gradient(circle at 82% 72%, color-mix(in srgb, var(--accent) 12%, transparent) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--primary) 7%, transparent) 0%, transparent 50%);
     animation: bgShift 20s ease-in-out infinite; z-index: -2; pointer-events: none;
 }
 body::after {
     content: ''; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%;
-    background: radial-gradient(circle at 30% 40%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 70% 60%, rgba(16, 185, 129, 0.08) 0%, transparent 40%);
+    background: radial-gradient(circle at 30% 40%, color-mix(in srgb, var(--primary) 8%, transparent) 0%, transparent 40%),
+                radial-gradient(circle at 70% 60%, color-mix(in srgb, var(--accent) 7%, transparent) 0%, transparent 40%);
     animation: bgRotate 30s linear infinite; z-index: -1; pointer-events: none;
 }
 @keyframes bgShift { 
@@ -57,10 +103,8 @@ body::after {
 header {
     padding: 14px 20px; backdrop-filter: var(--glass); position:sticky; top:0; z-index:100;
     border-bottom: 1px solid var(--border); display:flex; align-items:center; gap:14px;
-    background: rgba(15,23,42,0.7);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
 }
-[data-theme="light"] header { background: rgba(248,250,252,0.8); }
-[data-theme="dark"] header { background: rgba(2,6,23,0.9); }
 
 .burger {
     background: none; border: none; color: var(--text); cursor: pointer;
@@ -117,22 +161,21 @@ h1 svg { width: 28px; height: 28px; flex-shrink: 0; }
 }
 .theme-circle:hover { transform: scale(1.2); }
 .theme-circle.active { border-color: var(--text); transform: scale(1.25); box-shadow: 0 0 0 3px rgba(255,255,255,0.2); }
-.theme-circle[data-theme="default"] { background: linear-gradient(135deg, #3b82f6, #10b981); }
-.theme-circle[data-theme="light"] { background: linear-gradient(135deg, #f8fafc, #e2e8f0); border: 2px solid #cbd5e1; }
-.theme-circle[data-theme="dark"] { background: linear-gradient(135deg, #020617, #1e293b); }
+.theme-circle[data-theme="light"] { background: linear-gradient(135deg, #ffffff, #dce7f5); border: 2px solid #aebed4; }
+.theme-circle[data-theme="dark"] { background: linear-gradient(135deg, #0b1220, #263a59); border: 2px solid #526b91; }
 
-.stats-box { background: rgba(0,0,0,0.2); border:1px solid var(--border); border-radius:12px; padding:16px; display:flex; justify-content:space-between; align-items:center; flex-shrink: 0; }
+.stats-box { background: var(--soft-bg); border:1px solid var(--border); border-radius:12px; padding:16px; display:flex; justify-content:space-between; align-items:center; flex-shrink: 0; }
 .stat-val { font-size:1.6em; font-weight:800; color: var(--primary); }
 .stat-lbl { font-size:.85em; color: var(--muted); }
 
 .accordion { margin-bottom: 6px; }
 .acc-header {
     display:flex; justify-content:space-between; align-items:center;
-    padding: 13px 14px; background: rgba(0,0,0,0.2); border:1px solid var(--border);
+    padding: 13px 14px; background: var(--soft-bg); border:1px solid var(--border);
     border-radius: 10px; cursor:pointer; font-weight:700; font-size:.95em; user-select:none;
     flex-shrink: 0;
 }
-.acc-header:hover { border-color: var(--primary); background: rgba(59,130,246,0.05); transform: translateX(3px); }
+.acc-header:hover { border-color: var(--primary); background: var(--hover-bg); transform: translateX(3px); }
 .acc-arrow { transition: transform 0.4s ease; color: var(--muted); display: flex; }
 .acc-arrow svg { width: 16px; height: 16px; }
 .acc-header.open .acc-arrow { transform: rotate(180deg); }
@@ -149,11 +192,11 @@ h1 svg { width: 28px; height: 28px; flex-shrink: 0; }
 }
 
 .list-item {
-    background: rgba(0,0,0,0.15); border:1px solid var(--border);
+    background: var(--soft-bg); border:1px solid var(--border);
     padding: 10px 12px; border-radius: 9px; cursor:pointer; font-size:.9em;
     display:flex; align-items:center; gap:10px;
 }
-.list-item:hover { border-color: var(--primary); background: rgba(59,130,246,0.1); transform: translateX(5px); }
+.list-item:hover { border-color: var(--primary); background: var(--hover-bg); transform: translateX(5px); }
 .list-item.favorite { border-left: 3px solid var(--gold); background: rgba(251, 191, 36, 0.05); }
 .list-icon { width:28px; height:28px; border-radius:6px; background: var(--primary); color:white; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
 .list-icon svg { width: 16px; height: 16px; }
@@ -172,17 +215,17 @@ h1 svg { width: 28px; height: 28px; flex-shrink: 0; }
 .backup-section { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--border); flex-shrink: 0; }
 .backup-row { display:flex; gap:10px; }
 .backup-btn {
-    flex:1; padding:12px; background: rgba(0,0,0,0.2); border:1px solid var(--border);
+    flex:1; padding:12px; background: var(--soft-bg); border:1px solid var(--border);
     border-radius:10px; color: var(--text); cursor:pointer; font-size:.88em; font-weight:600;
     display:flex; align-items:center; justify-content:center; gap:7px;
 }
-.backup-btn:hover { border-color: var(--primary); background: rgba(59,130,246,0.1); transform: translateY(-2px); }
+.backup-btn:hover { border-color: var(--primary); background: var(--hover-bg); transform: translateY(-2px); }
 .backup-btn svg { width: 16px; height: 16px; }
 .backup-btn input { display:none; }
 
 .lang-switcher { display: flex; gap: 8px; margin-top: 12px; flex-shrink: 0; }
 .lang-btn {
-    flex: 1; padding: 10px; background: rgba(0,0,0,0.2); border: 1px solid var(--border);
+    flex: 1; padding: 10px; background: var(--soft-bg); border: 1px solid var(--border);
     border-radius: 10px; color: var(--muted); cursor: pointer; font-size: 0.9em; font-weight: 700; text-align: center;
 }
 .lang-btn:hover { border-color: var(--primary); color: var(--text); transform: translateY(-2px); }
@@ -198,7 +241,7 @@ main { flex:1; max-width:850px; margin:24px auto; padding:0 18px; width:100%; }
 
 .tabs { display:flex; gap:8px; margin-bottom:18px; flex-wrap: wrap; }
 .tab {
-    flex:1; min-width: 120px; padding:13px 10px; background: rgba(0,0,0,0.2); border:1px solid var(--border);
+    flex:1; min-width: 120px; padding:13px 10px; background: var(--soft-bg); border:1px solid var(--border);
     border-radius:12px; color: var(--muted); cursor:pointer; font-weight:600; font-size:.9em;
     display:flex; align-items:center; justify-content:center; gap:7px;
 }
@@ -207,7 +250,7 @@ main { flex:1; max-width:850px; margin:24px auto; padding:0 18px; width:100%; }
 .tab.active { background: var(--primary); color:white; border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(59,130,246,0.3); }
 
 input, textarea {
-    width:100%; padding:13px; background: rgba(0,0,0,0.25); border:1px solid var(--border);
+    width:100%; padding:13px; background: var(--field-bg); border:1px solid var(--border);
     color: var(--text); border-radius:10px; margin-bottom:11px; font-size:15px; outline:none; font-family:inherit;
 }
 input:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); transform: translateY(-1px); }
@@ -221,7 +264,7 @@ textarea { resize:vertical; min-height:100px; }
 .btn svg { width: 18px; height: 18px; }
 .btn:hover { transform: translateY(-3px); filter: brightness(1.1); box-shadow: 0 5px 20px rgba(59,130,246,0.3); }
 .btn:active { transform: translateY(-1px); }
-.btn.sec { background: rgba(255,255,255,0.08); color: var(--text); border:1px solid var(--border); }
+.btn.sec { background: var(--soft-bg); color: var(--text); border:1px solid var(--border); }
 .btn.danger { background: var(--danger); }
 .btn.small { width:auto; padding:8px 14px; font-size:.85em; }
 .btn.icon { width:42px; padding:0; flex-shrink:0; }
@@ -229,14 +272,14 @@ textarea { resize:vertical; min-height:100px; }
 .hidden { display:none !important; }
 
 .gen-display {
-    background: rgba(0,0,0,0.35); border:1px dashed var(--accent); border-radius:10px;
+    background: var(--field-bg); border:1px dashed var(--accent); border-radius:10px;
     padding:18px; font-family:'Courier New',monospace; font-size:1.3em; text-align:center;
     margin-bottom:18px; word-break:break-all; min-height:55px; display:flex; align-items:center; justify-content:center;
     color: var(--accent);
 }
 .check-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr)); gap:9px; margin-bottom:18px; }
 .check-label {
-    display:flex; align-items:center; gap:9px; background: rgba(0,0,0,0.2); padding:11px;
+    display:flex; align-items:center; gap:9px; background: var(--soft-bg); padding:11px;
     border-radius:9px; cursor:pointer; border:1px solid transparent; font-size:.9em;
 }
 .check-label:hover { border-color: var(--accent); background: rgba(16,185,129,0.08); transform: translateY(-2px); }
@@ -260,7 +303,7 @@ textarea { resize:vertical; min-height:100px; }
 .field { display:flex; flex-direction:column; gap:5px; }
 .field-label { font-size:.72em; color: var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:.5px; }
 .field-row { display:flex; gap:7px; align-items:center; }
-.field-input { flex:1; padding:11px; background: rgba(0,0,0,0.3); border:1px solid var(--border); border-radius:9px; color: var(--text); font-size:14px; outline:none; margin:0; }
+.field-input { flex:1; padding:11px; background: var(--field-bg); border:1px solid var(--border); border-radius:9px; color: var(--text); font-size:14px; outline:none; margin:0; }
 .field-input:focus { border-color: var(--primary); }
 .field-input[readonly] { opacity:.75; cursor:default; }
 .detail-actions { display:flex; gap:7px; margin-top:10px; flex-wrap:wrap; }
@@ -295,6 +338,27 @@ footer { text-align:center; padding:24px; color: var(--muted); font-size:.82em; 
     h1 { font-size: 1.25em; }
     .tab { min-width: 90px; font-size: .82em; padding: 10px 6px; }
 }
+
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
+.search-wrap{position:relative;margin:4px 0 16px}
+.search-wrap input{margin:0;padding-left:40px;background:var(--field-bg)}
+.search-wrap svg{position:absolute;left:13px;top:13px;width:18px;height:18px;color:var(--muted);pointer-events:none}
+.password-entry{display:flex;gap:8px;align-items:stretch;margin-top:11px}
+.password-entry input{margin:0;min-width:0;flex:1}
+.password-entry button{border:1px solid var(--border);border-radius:10px;padding:0 14px;color:var(--text);background:var(--soft-bg);cursor:pointer;font-weight:600}
+.password-entry button:hover{border-color:var(--primary)}
+.strength-wrap{margin:9px 0 16px}
+.strength-track{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;height:5px;margin-bottom:7px}
+.strength-track span{border-radius:99px;background:var(--border)}
+.strength-track[data-level="1"] span:nth-child(-n+1),
+.strength-track[data-level="2"] span:nth-child(-n+2),
+.strength-track[data-level="3"] span:nth-child(-n+3),
+.strength-track[data-level="4"] span:nth-child(-n+4){background:var(--strength-color,var(--accent))}
+.strength-label{color:var(--muted);font-size:.78em}
+.empty-state{padding:12px;color:var(--muted);font-size:.85em;text-align:center}
+@media(max-width:600px){main{margin:14px auto;padding:0 12px}.card{padding:17px}.password-entry button{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -311,12 +375,15 @@ footer { text-align:center; padding:24px; color: var(--muted); font-size:.82em; 
     </div>
 
     <div id="menuContent">
+        <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+            <input id="vaultSearch" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Поиск по хранилищу..." oninput="renderAll()" autocomplete="off">
+        </div>
         <div>
             <div class="section-label" data-i18n="theme">Тема</div>
-            <div class="theme-list">
-                <div class="theme-circle active" data-theme="default" onclick="setTheme('default', this)" title="Обычная"></div>
-                <div class="theme-circle" data-theme="light" onclick="setTheme('light', this)" title="Светлая"></div>
-                <div class="theme-circle" data-theme="dark" onclick="setTheme('dark', this)" title="Тёмная"></div>
+            <div class="theme-list" role="group" aria-label="Выбор цветовой темы">
+                <button type="button" class="theme-circle" data-theme="light" onclick="setTheme('light', this)" title="Светлая тема" aria-label="Светлая тема"></button>
+                <button type="button" class="theme-circle" data-theme="dark" onclick="setTheme('dark', this)" title="Тёмная тема" aria-label="Тёмная тема"></button>
             </div>
         </div>
 
@@ -475,8 +542,18 @@ footer { text-align:center; padding:24px; color: var(--muted); font-size:.82em; 
                 <input type="text" id="pSite" placeholder="Сайт / Сервис" style="margin:0" onkeydown="if(event.key==='Enter') addPassword()">
                 <input type="text" id="pLogin" placeholder="Логин / Email" style="margin:0" onkeydown="if(event.key==='Enter') addPassword()">
             </div>
-            <input type="text" id="pPass" placeholder="Пароль (можно сгенерировать во вкладке Генератор)" style="margin-top:11px;" onkeydown="if(event.key==='Enter') addPassword()">
+            <div class="password-entry">
+                <input type="password" id="pPass" placeholder="Пароль (можно сгенерировать во вкладке Генератор)" oninput="updatePasswordStrength()" onkeydown="if(event.key==='Enter') addPassword()" autocomplete="new-password">
+                <button type="button" id="toggleNewPass" onclick="toggleNewPassword()" data-i18n="showPassword">Показать</button>
+            </div>
+            <div class="strength-wrap">
+                <div class="strength-track" id="strengthTrack" data-level="0"><span></span><span></span><span></span><span></span></div>
+                <div class="strength-label" id="strengthLabel" data-i18n="strengthEmpty">Оценка надёжности появится при вводе</div>
+            </div>
             <p class="hint-enter" data-i18n="hintEnter">💡 Нажмите Enter для быстрого сохранения</p>
+            <button class="btn sec" type="button" onclick="useGeneratedPassword()" style="margin-bottom:8px;">
+                <span data-i18n="generateForAccount">Сгенерировать пароль для аккаунта</span>
+            </button>
             <button class="btn" onclick="addPassword()">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
                 <span data-i18n="savePassword">Сохранить пароль</span>
@@ -580,7 +657,14 @@ const translations = {
         placeholderTitle: 'Заголовок', placeholderNote: 'Текст заметки...',
         placeholderMaster: 'Введите пароль...', placeholderConfirm: 'Повторите пароль...',
         noLogin: 'Без логина',
-        favTitle: 'Добавить в избранное', unfavTitle: 'Убрать из избранного'
+        favTitle: 'Добавить в избранное', unfavTitle: 'Убрать из избранного',
+        searchPlaceholder: 'Поиск по хранилищу...', noSearch: 'Ничего не найдено',
+        showPassword: 'Показать', hidePassword: 'Скрыть',
+        strengthEmpty: 'Оценка надёжности появится при вводе',
+        strengthWeak: 'Надёжность: низкая', strengthFair: 'Надёжность: средняя',
+        strengthGood: 'Надёжность: хорошая', strengthStrong: 'Надёжность: высокая',
+        autoLocked: 'Хранилище заблокировано из-за бездействия',
+        generateForAccount: 'Сгенерировать пароль для аккаунта'
     },
     en: {
         menu: 'Menu', theme: 'Theme', savedRecords: 'Saved records',
@@ -623,7 +707,14 @@ const translations = {
         placeholderTitle: 'Title', placeholderNote: 'Note text...',
         placeholderMaster: 'Enter password...', placeholderConfirm: 'Repeat password...',
         noLogin: 'No login',
-        favTitle: 'Add to favorites', unfavTitle: 'Remove from favorites'
+        favTitle: 'Add to favorites', unfavTitle: 'Remove from favorites',
+        searchPlaceholder: 'Search your vault...', noSearch: 'No matches found',
+        showPassword: 'Show', hidePassword: 'Hide',
+        strengthEmpty: 'Password strength estimate appears while typing',
+        strengthWeak: 'Strength: weak', strengthFair: 'Strength: fair',
+        strengthGood: 'Strength: good', strengthStrong: 'Strength: strong',
+        autoLocked: 'Vault locked after inactivity',
+        generateForAccount: 'Generate password for this account'
     }
 };
 
@@ -632,17 +723,35 @@ function t(key) { return translations[currentLang][key] || translations.ru[key] 
 
 function setLang(lang, el) {
     currentLang = lang;
+    document.documentElement.lang = lang;
     localStorage.setItem('sp_lang', lang);
     document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
     if (el) el.classList.add('active');
     applyTranslations();
 }
 
+function updateAuthMode() {
+    // Режим авторизации всегда определяется наличием сохранённого хранилища,
+    // а не исходными текстами data-i18n в HTML.
+    const hasVault = localStorage.getItem('sp_vault') !== null;
+    document.getElementById('authTitle').textContent =
+        hasVault ? t('enterMaster') : t('createMaster');
+    document.getElementById('masterConfirm').classList.toggle('hidden', hasVault);
+    document.getElementById('authBtn').textContent =
+        hasVault ? t('unlock') : t('createVault');
+}
+
 function applyTranslations() {
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
+        if (key === 'createMaster' || key === 'createVault') return;
         if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
     });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (translations[currentLang][key]) el.placeholder = translations[currentLang][key];
+    });
+    updateAuthMode();
     document.getElementById('masterPass').placeholder = t('placeholderMaster');
     document.getElementById('masterConfirm').placeholder = t('placeholderConfirm');
     document.getElementById('pSite').placeholder = t('placeholderSite');
@@ -671,6 +780,37 @@ function applyTranslations() {
 // === ИСПРАВЛЕНИЕ 3: Прогрессивная блокировка ===
 const RESET_INTERVAL = 24 * 60 * 60 * 1000; // 24 часа
 let lockoutInterval = null;
+
+function toggleNewPassword() {
+    const input = document.getElementById('pPass');
+    const button = document.getElementById('toggleNewPass');
+    const visible = input.type === 'password';
+    input.type = visible ? 'text' : 'password';
+    button.textContent = visible ? t('hidePassword') : t('showPassword');
+}
+
+function updatePasswordStrength() {
+    const value = document.getElementById('pPass').value;
+    const track = document.getElementById('strengthTrack');
+    const label = document.getElementById('strengthLabel');
+    if (!value) {
+        track.dataset.level = '0';
+        label.textContent = t('strengthEmpty');
+        track.style.setProperty('--strength-color', 'var(--border)');
+        return;
+    }
+    let score = 0;
+    if (value.length >= 8) score++;
+    if (value.length >= 12) score++;
+    if (/[a-z]/.test(value) && /[A-Z]/.test(value)) score++;
+    if (/\d/.test(value) && /[^A-Za-z0-9]/.test(value)) score++;
+    score = Math.max(1, Math.min(4, score));
+    const keys = [null, 'strengthWeak', 'strengthFair', 'strengthGood', 'strengthStrong'];
+    const colors = [null, '#ef4444', '#f59e0b', '#3b82f6', '#10b981'];
+    track.dataset.level = String(score);
+    track.style.setProperty('--strength-color', colors[score]);
+    label.textContent = t(keys[score]);
+}
 
 function getAttempts() { try { return parseInt(localStorage.getItem('sp_attempts')) || 0; } catch(e) { return 0; } }
 function setAttempts(n) { localStorage.setItem('sp_attempts', n.toString()); }
@@ -771,19 +911,28 @@ function toggleAcc(id) {
     document.getElementById(id).classList.toggle('open');
 }
 
-function setTheme(t, el) {
-    document.documentElement.setAttribute('data-theme', t);
-    localStorage.setItem('sp_theme', t);
-    document.querySelectorAll('.theme-circle').forEach(b => b.classList.remove('active'));
-    if (el) el.classList.add('active');
+function setTheme(theme, el) {
+    // В приложении оставлены только две темы: светлая и тёмная.
+    const selected = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', selected);
+    localStorage.setItem('sp_theme', selected);
+    document.querySelectorAll('.theme-circle').forEach(button => {
+        const active = button.dataset.theme === selected;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
 }
 (function(){
-    const s = localStorage.getItem('sp_theme') || 'default';
-    document.documentElement.setAttribute('data-theme', s);
-    setTimeout(() => {
-        const circle = document.querySelector(`.theme-circle[data-theme="${s}"]`);
-        if (circle) circle.classList.add('active');
-    }, 0);
+    const saved = localStorage.getItem('sp_theme');
+    // Старое значение "default" переносим на тёмную тему.
+    const selected = saved === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', selected);
+    localStorage.setItem('sp_theme', selected);
+    const circle = document.querySelector(`.theme-circle[data-theme="${selected}"]`);
+    if (circle) {
+        circle.classList.add('active');
+        circle.setAttribute('aria-pressed', 'true');
+    }
 })();
 
 function switchTab(t, el) {
@@ -872,22 +1021,50 @@ async function save(d) {
     } catch(err) { console.error(err); showToast(t('saveError'), 'error'); }
 }
 async function load() {
-    const r = localStorage.getItem('sp_vault');
-    if (!r) return null;
-    const d = await decData(JSON.parse(r));
-    if (d) data = d;
-    return d;
+    const raw = localStorage.getItem('sp_vault');
+    if (!raw) return null;
+    try {
+        const encrypted = JSON.parse(raw);
+        if (!encrypted || !Array.isArray(encrypted.iv) || !Array.isArray(encrypted.data)) return null;
+        const decrypted = await decData(encrypted);
+        if (!decrypted || !Array.isArray(decrypted.passwords) ||
+            !Array.isArray(decrypted.contacts) || !Array.isArray(decrypted.notes)) return null;
+        data = decrypted;
+        return decrypted;
+    } catch (error) {
+        console.error('SafePass: vault could not be read', error);
+        return null;
+    }
 }
+
+const IDLE_LOCK_MS = 5 * 60 * 1000;
+let idleLockTimer = null;
+function resetIdleTimer() {
+    if (!cryptoKey) return;
+    clearTimeout(idleLockTimer);
+    idleLockTimer = setTimeout(() => {
+        if (cryptoKey) {
+            lockApp();
+            showToast(t('autoLocked'), 'info');
+        }
+    }, IDLE_LOCK_MS);
+}
+['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(eventName => {
+    document.addEventListener(eventName, resetIdleTimer, {passive:true});
+});
 
 function showApp() {
     document.getElementById('authScreen').classList.add('hidden');
     document.getElementById('appScreen').classList.remove('hidden');
     generate();
     updateStats();
+    resetIdleTimer();
 }
 
 function lockApp() {
     if (!cryptoKey) return;
+    clearTimeout(idleLockTimer);
+    idleLockTimer = null;
     cryptoKey = null;
     data = {passwords:[], contacts:[], notes:[]};
     document.getElementById('appScreen').classList.add('hidden');
@@ -895,6 +1072,8 @@ function lockApp() {
     document.getElementById('masterPass').value = '';
     document.getElementById('masterConfirm').value = '';
     document.getElementById('authErr').textContent = '';
+    document.getElementById('pPass').value = '';
+    updatePasswordStrength();
     document.getElementById('authTitle').textContent = t('enterMaster');
     document.getElementById('masterConfirm').classList.add('hidden');
     document.getElementById('authBtn').textContent = t('unlock');
@@ -905,10 +1084,7 @@ function lockApp() {
 
 // ИСПРАВЛЕНИЕ 2: Корректная инициализация при обновлении
 (function(){
-    const has = localStorage.getItem('sp_vault') !== null;
-    document.getElementById('authTitle').textContent = has ? t('enterMaster') : t('createMaster');
-    document.getElementById('masterConfirm').classList.toggle('hidden', has);
-    document.getElementById('authBtn').textContent = has ? t('unlock') : t('createVault');
+    updateAuthMode();
     if (!localStorage.getItem('sp_last_reset')) {
         localStorage.setItem('sp_last_reset', Date.now().toString());
     }
@@ -940,36 +1116,50 @@ async function toggleFavorite(cat, id, event) {
     showToast(data[cat][idx].favorite ? t('toastFavAdded') : t('toastFavRemoved'), 'info');
 }
 
+function getSearchQuery() {
+    return (document.getElementById('vaultSearch')?.value || '').trim().toLocaleLowerCase();
+}
+function matchesSearch(item, cat, query) {
+    if (!query) return true;
+    const fields = cat === 'passwords'
+        ? [item.site, item.login, item.pass]
+        : cat === 'contacts'
+            ? [item.name, item.phone, item.email, item.extra]
+            : [item.title, item.text];
+    return fields.some(value => String(value || '').toLocaleLowerCase().includes(query));
+}
+
 function renderAll() {
+    const query = getSearchQuery();
     const allFavs = [
-        ...data.passwords.filter(i => i.favorite).map(i => ({...i, _cat: 'passwords'})),
-        ...data.contacts.filter(i => i.favorite).map(i => ({...i, _cat: 'contacts'})),
-        ...data.notes.filter(i => i.favorite).map(i => ({...i, _cat: 'notes'}))
+        ...data.passwords.filter(i => i.favorite && matchesSearch(i, 'passwords', query)).map(i => ({...i, _cat: 'passwords'})),
+        ...data.contacts.filter(i => i.favorite && matchesSearch(i, 'contacts', query)).map(i => ({...i, _cat: 'contacts'})),
+        ...data.notes.filter(i => i.favorite && matchesSearch(i, 'notes', query)).map(i => ({...i, _cat: 'notes'}))
     ];
     renderFavoritesList('accFav', allFavs);
     const sortedPasswords = [...data.passwords].sort((a, b) => (b.favorite ? 1 : 0) - (a.favorite ? 1 : 0));
     const sortedContacts = [...data.contacts].sort((a, b) => (b.favorite ? 1 : 0) - (a.favorite ? 1 : 0));
     const sortedNotes = [...data.notes].sort((a, b) => (b.favorite ? 1 : 0) - (a.favorite ? 1 : 0));
-    renderList('accP', sortedPasswords, 'passwords', ICONS.password, i => `${i.site}<span class="list-sub">${i.login||''}</span>`, true);
-    renderList('accC', sortedContacts, 'contacts', ICONS.contact, i => `${i.name}<span class="list-sub">${i.phone||i.email||''}</span>`, true);
-    renderList('accN', sortedNotes, 'notes', ICONS.note, i => `${i.title}<span class="list-sub">${(i.text||'').substring(0,30)}...</span>`, true);
+    renderList('accP', sortedPasswords.filter(i => matchesSearch(i, 'passwords', query)), 'passwords', ICONS.password, i => `${esc(i.site)}<span class="list-sub">${esc(i.login||'')}</span>`, true, Boolean(query));
+    renderList('accC', sortedContacts.filter(i => matchesSearch(i, 'contacts', query)), 'contacts', ICONS.contact, i => `${esc(i.name)}<span class="list-sub">${esc(i.phone||i.email||'')}</span>`, true, Boolean(query));
+    renderList('accN', sortedNotes.filter(i => matchesSearch(i, 'notes', query)), 'notes', ICONS.note, i => `${esc(i.title)}<span class="list-sub">${esc((i.text||'').substring(0,30))}...</span>`, true, Boolean(query));
 }
 
 function renderFavoritesList(id, arr) {
     const el = document.getElementById(id);
-    if (!arr || arr.length === 0) { el.innerHTML = `<div style="padding:10px; color:var(--muted); font-size:.85em; text-align:center;">${t('noFavorites')}</div>`; return; }
+    if (!arr || arr.length === 0) { el.innerHTML = `<div class="empty-state">${getSearchQuery() ? t('noSearch') : t('noFavorites')}</div>`; return; }
     el.innerHTML = arr.map(i => {
         let icon, text;
-        if (i._cat === 'passwords') { icon = ICONS.password; text = `${i.site}<span class="list-sub">${i.login||''}</span>`; }
-        else if (i._cat === 'contacts') { icon = ICONS.contact; text = `${i.name}<span class="list-sub">${i.phone||i.email||''}</span>`; }
-        else { icon = ICONS.note; text = `${i.title}<span class="list-sub">${(i.text||'').substring(0,30)}...</span>`; }
+        if (i._cat === 'passwords') { icon = ICONS.password; text = `${esc(i.site)}<span class="list-sub">${esc(i.login||'')}</span>`; }
+        else if (i._cat === 'contacts') { icon = ICONS.contact; text = `${esc(i.name)}<span class="list-sub">${esc(i.phone||i.email||'')}</span>`; }
+        else { icon = ICONS.note; text = `${esc(i.title)}<span class="list-sub">${esc((i.text||'').substring(0,30))}...</span>`; }
         return `<div class="list-item favorite" onclick="openDetail('${i._cat}', ${i.id})"><div class="list-icon">${icon}</div><div class="list-text">${text}</div><button class="fav-btn active" onclick="toggleFavorite('${i._cat}', ${i.id}, event)" title="${t('unfavTitle')}">${ICONS.star}</button></div>`;
     }).join('');
 }
 
-function renderList(id, arr, cat, icon, textFn, showFav) {
+function renderList(id, arr, cat, icon, textFn, showFav, searching = false) {
     const el = document.getElementById(id);
-    if (!arr || arr.length === 0) { el.innerHTML = `<div style="padding:10px; color:var(--muted); font-size:.85em; text-align:center;">${t('empty')}</div>`; return; }
+    if (!arr || arr.length === 0) { el.innerHTML = `<div class="empty-state">${searching ? t('noSearch') : t('empty')}</div>`; return; }
     el.innerHTML = arr.map(i => {
         const isFav = i.favorite ? 'favorite' : '';
         const favBtn = showFav ? `<button class="fav-btn ${i.favorite ? 'active' : ''}" onclick="toggleFavorite('${cat}', ${i.id}, event)" title="${i.favorite ? t('unfavTitle') : t('favTitle')}">${ICONS.star}</button>` : '';
@@ -995,7 +1185,10 @@ function openDetail(cat, id) {
     document.getElementById('detailView').classList.remove('hidden');
 }
 
-function esc(s) { return String(s).replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function esc(s) {
+    return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 
 function toggleEye() {
     const i = document.getElementById('dPass'), b = document.getElementById('btnEye');
@@ -1107,23 +1300,46 @@ async function importVault(ev) {
 }
 
 const CH = {U:'ABCDEFGHIJKLMNOPQRSTUVWXYZ', L:'abcdefghijklmnopqrstuvwxyz', N:'0123456789', S:'!@#$%^&*()_+-=[]{}|;:,.<>?/~', RU:'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ', RL:'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'};
-function generate() {
-    let p = '';
-    if (document.getElementById('gU').checked) p += CH.U;
-    if (document.getElementById('gL').checked) p += CH.L;
-    if (document.getElementById('gN').checked) p += CH.N;
-    if (document.getElementById('gS').checked) p += CH.S;
-    if (document.getElementById('gRU').checked) p += CH.RU;
-    if (document.getElementById('gRL').checked) p += CH.RL;
-    if (!p) { showToast(t('selectSymbols'), 'error'); return; }
-    const l = parseInt(document.getElementById('genLen').value);
-    const a = new Uint32Array(l); crypto.getRandomValues(a);
-    let r = ''; for (let i=0; i<l; i++) r += p[a[i] % p.length];
-    document.getElementById('genDisplay').textContent = r;
+function secureRandomInt(max) {
+    const limit = Math.floor(0x100000000 / max) * max;
+    const values = new Uint32Array(1);
+    let value;
+    do { crypto.getRandomValues(values); value = values[0]; } while (value >= limit);
+    return value % max;
 }
-function copyGen() {
-    const p = document.getElementById('genDisplay').textContent;
-    if (p && p !== t('clickGenerate')) { navigator.clipboard.writeText(p); showToast(t('toastCopied'), 'success'); }
+function generate() {
+    const sets = ['U','L','N','S','RU','RL']
+        .filter(key => document.getElementById('g' + key).checked)
+        .map(key => CH[key]);
+    if (!sets.length) { showToast(t('selectSymbols'), 'error'); return null; }
+    const length = Math.max(4, parseInt(document.getElementById('genLen').value, 10) || 16);
+    if (length < sets.length) { showToast(t('selectSymbols'), 'error'); return null; }
+    const all = sets.join('');
+    const chars = sets.map(set => set[secureRandomInt(set.length)]);
+    while (chars.length < length) chars.push(all[secureRandomInt(all.length)]);
+    for (let i = chars.length - 1; i > 0; i--) {
+        const j = secureRandomInt(i + 1);
+        [chars[i], chars[j]] = [chars[j], chars[i]];
+    }
+    const result = chars.join('');
+    document.getElementById('genDisplay').textContent = result;
+    return result;
+}
+async function copyGen() {
+    const value = document.getElementById('genDisplay').textContent;
+    if (!value || value === t('clickGenerate')) return;
+    try { await navigator.clipboard.writeText(value); showToast(t('toastCopied'), 'success'); }
+    catch (error) { showToast(t('toastError'), 'error'); }
+}
+function useGeneratedPassword() {
+    const value = generate();
+    if (!value) return;
+    document.getElementById('pPass').value = value;
+    document.getElementById('pPass').type = 'password';
+    document.getElementById('toggleNewPass').textContent = t('showPassword');
+    updatePasswordStrength();
+    switchTab('passwords', document.querySelector('.tab[onclick*="passwords"]'));
+    document.getElementById('pPass').focus();
 }
 
 document.addEventListener('keydown', function(e) {
